@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-032655-904A-BalancedDoubleStarRamseyEqualityAtTwentyFiveLeaves",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3a03fadd30356b4d4bef051a5b171dffb3731698c5985fc525ed231d4de3c80b",
+      "source": {
+        "revision": "6f5e5514caaf94c0164070ec4f52650d1b7bbe6a",
+        "path": "README.md",
+        "sha256": "316f162f23b6d5d64c6a9a9a73529f589e8fde192ac3e476aa43e39186b623cd",
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Page seven, section nine, second sentence of Problem Nine dot One, the case of twenty-five leaves at each centre.",
+        "prior_credit": "Khamseh and Safareh posed the question for a range including twenty-five leaves at each centre. The Trureturing team supplies an avoiding colouring at the order of the tree through its blow-up theorem.\nKhamseh 与 Safareh 提出的逐项判定包含每侧二十五叶。Trureturing 团队的膨胀定理给出树阶完全图上的避开染色。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Does \\(R^3_2(D(25,25))=52\\) hold? Equivalently, does every three-colouring of the edges of \\(K_{52}\\) contain a copy of \\(D(25,25)\\) whose tree edges omit a common colour?",
+          "title": "Three-colour Ramsey equality for the balanced double star with twenty-five leaves per centre",
+          "value": "This case decides whether the tree order already forces a colour-avoiding balanced double star with twenty-five leaves at each centre."
+        },
+        "zh": {
+          "statement": "\\(R^3_2(D(25,25))=52\\) 是否成立？等价地，完全图 \\(K_{52}\\) 的每一种三边染色是否都含有一个 \\(D(25,25)\\) 副本，使该副本的所有树边共同避开三种颜色中的一种？",
+          "title": "每侧二十五叶的平衡双星能否达到三色避色拉姆齐下界",
+          "value": "本题判定当平衡双星每侧有二十五片叶时，与树同阶的完全图是否已能保证任意三边染色中存在避色副本。"
+        }
+      }
+    }
+  }
 }
