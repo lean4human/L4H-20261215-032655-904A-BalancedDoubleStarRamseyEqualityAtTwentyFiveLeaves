@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3a03fadd30356b4d4bef051a5b171dffb3731698c5985fc525ed231d4de3c80b",
-      "source": {
-        "revision": "6bdcd4f51ff892a478682b93bb8d6defaeb3b70c",
-        "path": "README.md",
-        "sha256": "7e7da748f8df85e3157c450128483fbbf41ef8933cdaac1cbb0def9909111cfe",
-        "authors": [
-          "Amir Khamseh",
-          "Mohammad Hassan Safareh"
-        ],
-        "locator": "Page seven, section nine, second sentence of Problem Nine dot One, the case of twenty-five leaves at each centre.",
-        "prior_credit": "Khamseh and Safareh posed the question for a range including twenty-five leaves at each centre. The Trureturing team supplies an avoiding colouring at the order of the tree through its blow-up theorem.\nKhamseh 与 Safareh 提出的逐项判定包含每侧二十五叶。Trureturing 团队的膨胀定理给出树阶完全图上的避开染色。"
-      },
       "reading": {
         "en": {
           "statement": "Does \\(R^3_2(D(25,25))=52\\) hold? Equivalently, does every three-colouring of the edges of \\(K_{52}\\) contain a copy of \\(D(25,25)\\) whose tree edges omit a common colour?",
@@ -36,7 +23,44 @@
           "title": "每侧二十五叶的平衡双星能否达到三色避色拉姆齐下界",
           "value": "本题判定当平衡双星每侧有二十五片叶时，与树同阶的完全图是否已能保证任意三边染色中存在避色副本。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n≤51 时宿主连普通副本也容纳不下。n=52 时顶点嵌入自动为双射。n>52 时普通副本可以留下未用顶点，临界阶强制性若成立则可限制到任意 52 顶点并向上继承。染色可只使用一色或两色。",
+        "correspondence": {
+          "conclusion": "待判定的正向命题为 R³₂(D(25,25))=52。其等价形式对 K₅₂ 的每个三色边染色，要求存在一个共同遗漏色及一个 D(25,25) 普通副本，使 51 条树边全部避开该色。",
+          "correspondence": "在 sourceRevision 6bdcd4f51ff892a478682b93bb8d6defaeb3b70c 上，README 第 5、13 行逐字对应登记英文题面和假设，第 28、32 行逐字对应中文登记。两种语言保留同一等式、宿主阶、树与共同遗漏色。Target 第 4–16 行定义树，第 17–19 行依次量化染色、共同遗漏色与顶点双射，并检验所有树边的像。树与宿主等阶，纸面普通副本的顶点嵌入自动为双射。 https://github.com/lean4human/L4H-20261215-032655-904A-BalancedDoubleStarRamseyEqualityAtTwentyFiveLeaves/blob/6bdcd4f51ff892a478682b93bb8d6defaeb3b70c/README.md https://github.com/lean4human/L4H-20261215-032655-904A-BalancedDoubleStarRamseyEqualityAtTwentyFiveLeaves/blob/6bdcd4f51ff892a478682b93bb8d6defaeb3b70c/lean/targets/proposition/Target.lean",
+          "definitions": "按 PDF 第 1 页 Definition 1.1，三色边染色把完全图每条无向边映入含三色的标签集，允许颜色未被使用。避色副本是一个普通子图，存在一种颜色在其所有树边上都缺席。D(25,25) 有两个相邻中心和两组各 25 个互异的悬挂叶，阶为 52。R³₂ 是使每个此类边染色都含有该副本的最小宿主阶。https://arxiv.org/pdf/2612.18292v1#page=1",
+          "hypotheses": "固定每侧 25 叶、三种可用颜色和完全宿主；判定取等时宿主阶为 52。染色的颜色类允许为空，也允许相邻边同色。一个副本内中心与全部叶的宿主顶点必须互异，原题允许宿主中有额外边。",
+          "reviewer": "site-review-kN9c-bKv83YyEoB4LrxhlcOs2DU5-thHl2DLT6wX0WU",
+          "scope": "登记范围是 Problem 9.1 第二句中 a=25 的单支。论文 Theorem 1.3 的严格下界适用于 a∈{10,15} 或 a≥28。Trureturing 的 exists_no_spanning_copy 则适用于每个自然数 a≥6，直接覆盖 a=25。PDF 第 8 页 Problem 9.2 的极限和线性超额问句各有独立的量词与结论。https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=8",
+          "source_statement": "Amir Khamseh 与 Mohammad Hassan Safareh，《On (t−1)-chromatic Ramsey number of double stars》，arXiv:2612.18292v1（2026-12-11）。PDF 第 7 页（印刷页码同为 7）第 9 节 Problem 9.1 第二句为 “Decide whether $R^3_2(D(a,a))=2a+2$ in the remaining balanced cases $2\\le a\\le9$ and $a\\in\\{11,\\ldots,27\\}\\setminus\\{15\\}$.” 本条取第二段范围中的 a=25。第一句要求求出首次严格大于树阶的最小 a。https://arxiv.org/pdf/2612.18292v1#page=7"
+        },
+        "dependencies": "Target 仅导入 Mathlib，使用 SimpleGraph、TopEdgeLabeling、labelGraph、图补、map、图的边包含序、Fin、Bool、Sum 和 Equiv。与纸面等号的桥接使用纸面 Definition 1.1、树阶下界及 Corollary 3.2 所给有限上界。Trureturing 的见证和膨胀定理支持否证方向，属于解答的依赖。https://arxiv.org/pdf/2612.18292v1#page=3",
+        "domains": "a 固定为 25。树顶点为 Bool ⊕ (Fin 25 ⊕ Fin 25)，宿主顶点为 Fin 52，三种颜色为 Fin 3。R³₂ 定义中的宿主阶 n 遍历自然数，Lean 目标只需检查临界阶 52 的普遍强制性。",
+        "evidence": {
+          "audit_sha256": "efeb28bcef233f027c9908c287a27870b5bdc56addb8a5ec1909b0cd22663317",
+          "owner_pull_request": 1,
+          "proposal_sha256": "889c5758b9304b741c65d0cfcafbb763f4e386bfd12ad9009ae19807237e3663"
+        },
+        "nonvacuity": "三个标签均存在，常值染色给出一个允许的染色。给两个中心编号 0、1，两组叶分别编号 2 至 26 和 27 至 51，便得到一个实际顶点双射。在常值染色下，任一未用标签及此双射构成见证。另有逐对核算的三色反例使全称命题为假。",
+        "preparer": "site-publication-6bdcd4f51ff892a478682b93bb8d6defaeb3b70c",
+        "reviewer": "site-review-kN9c-bKv83YyEoB4LrxhlcOs2DU5-thHl2DLT6wX0WU",
+        "source_sha256": "7e7da748f8df85e3157c450128483fbbf41ef8933cdaac1cbb0def9909111cfe",
+        "target_digest": "3a03fadd30356b4d4bef051a5b171dffb3731698c5985fc525ed231d4de3c80b"
+      },
+      "source": {
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Page seven, section nine, second sentence of Problem Nine dot One, the case of twenty-five leaves at each centre.",
+        "path": "README.md",
+        "prior_credit": "Khamseh and Safareh posed the question for a range including twenty-five leaves at each centre. The Trureturing team supplies an avoiding colouring at the order of the tree through its blow-up theorem.\nKhamseh 与 Safareh 提出的逐项判定包含每侧二十五叶。Trureturing 团队的膨胀定理给出树阶完全图上的避开染色。",
+        "revision": "6bdcd4f51ff892a478682b93bb8d6defaeb3b70c",
+        "sha256": "7e7da748f8df85e3157c450128483fbbf41ef8933cdaac1cbb0def9909111cfe"
+      },
+      "state": "ready",
+      "target_digest": "3a03fadd30356b4d4bef051a5b171dffb3731698c5985fc525ed231d4de3c80b"
     }
   }
 }
